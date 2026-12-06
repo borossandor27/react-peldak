@@ -6,7 +6,7 @@
   "uritesFelirat": "Újrakezdés",
   "gombIkon": "send",
   "uritesIkon": "refresh",
-  "kuldes": { "vegpont": "/api/visszhang", "metodus": "POST", "formatum": "auto" },
+  "kuldes": { "vegpont": "/api/jelentkezesek", "metodus": "POST", "formatum": "auto" },
   "mezok": [
     {
       "nev": "nev",
@@ -23,7 +23,8 @@
       "tipus": "email",
       "felirat": "E-mail cím",
       "placeholder": "nev@pelda.hu",
-      "kotelezo": true
+      "kotelezo": true,
+      "egyedi": true
     },
     {
       "nev": "telefon",

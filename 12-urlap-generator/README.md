@@ -1,6 +1,6 @@
 # 12 – Űrlapgenerátor JSON-ból
 
-**Indítás:** `npm run szerver` + `npm run 12`
+**Indítás:** `npm run backend12` + `npm run 12` (két terminálban)
 
 Az `UrlapGenerator` komponens egyetlen JSON leíróból rajzolja ki, ellenőrzi és küldi be az űrlapot.
 Új űrlaphoz nem kell JSX-et írni, elég egy új JSON fájl.
@@ -25,7 +25,7 @@ Az `onBekuld` csak akkor fut le, ha minden mező helyes. Egy objektumot kap: `{ 
   "ikon": "school",
   "gombIkon": "send",
   "uritesIkon": "refresh",
-  "kuldes": { "vegpont": "/api/visszhang", "metodus": "POST", "formatum": "auto" },
+  "kuldes": { "vegpont": "/api/jelentkezesek", "metodus": "POST", "formatum": "auto" },
   "mezok": [ { ...mező... }, { ...mező... } ]
 }
 ```
@@ -61,6 +61,7 @@ Az `onBekuld` csak akkor fut le, ha minden mező helyes. Egy objektumot kap: `{ 
 | `maxMeret` | `file`: egy fájl legnagyobb mérete **MB**-ban |
 | `tobb` | `file`: több fájl is kiválasztható (`true`/`false`) |
 | `maxDarab` | `file`: legfeljebb ennyi fájl |
+| `egyedi` | csak a szerver nézi: ezzel az értékkel nem lehet kétszer beküldeni (409) |
 
 Az `email` típus mindig ellenőrzi az e-mail formátumot. Rejtett (`lathato` miatt nem látszó) mezőt nem ellenőriz és nem küld be.
 
@@ -182,7 +183,34 @@ import { urlapKuldese } from './UrlapKuldo.jsx';
 const valasz = await urlapKuldese('/api/termekek', adatok, { formatum: 'json' });
 ```
 
-**Teszt végpont:** a gyakorló szerver `/api/visszhang` címe bármit fogad (JSON-t és FormData-t is), és visszaküldi, mit kapott (fájloknál a nevet, típust, méretet).
+**Teszt végpont:** a közös gyakorló szerver (`npm run szerver`) `/api/visszhang` címe bármit fogad (JSON-t és FormData-t is), és visszaküldi, mit kapott (fájloknál a nevet, típust, méretet).
+
+## A backend (`backend/`)
+
+Saját Express alkalmazás ehhez a példához. **Ugyanazt az `src/urlap.json`-t olvassa**, mint a React űrlap, így tudja, milyen mezők jöhetnek, és mik rájuk a szabályok. Új mezőhöz elég a JSON-t módosítani, sem a frontendet, sem a backendet nem kell átírni.
+
+```bash
+npm run backend12   # http://localhost:3000 (a közös "npm run szerver" helyett, ugyanaz a port)
+npm run 12
+```
+
+| Végpont | Mit csinál |
+|---|---|
+| `GET /api/urlap` | visszaadja a leírót |
+| `POST /api/jelentkezesek` | új beküldés JSON-ban vagy FormData-ban → `201`, hibánál `400 { hibak: [...], mezoHibak: {...} }`, ismétlődő `egyedi` érték esetén `409 { hiba }` |
+| `GET /api/jelentkezesek` | az összes beküldés |
+| `GET /api/jelentkezesek/:id` | egy beküldés |
+| `DELETE /api/jelentkezesek/:id` | törlés a feltöltött fájlokkal együtt → `204` |
+| `GET /api/feltoltesek/<fájlnév>` | a feltöltött fájl |
+
+Mit csinál a beküldéskor?
+
+1. **Fogadás:** a JSON-t az `express.json()`, a FormData-t a `multer` dolgozza fel. A fájlok a `backend/feltoltesek/` mappába kerülnek **véletlen névvel** (a felhasználó adta fájlnévben lehet `../` vagy ismétlődés).
+2. **Átalakítás** (`ellenorzes.js`): FormData-ban minden szöveg, ezért a leíró alapján visszaalakítja az értékeket (`"16"` → `16`, `"true"` → `true`, egy pipa → `["Python"]`).
+3. **Ellenőrzés** a leíró szabályaival, ugyanúgy, mint a böngészőben, és még azt is megnézi, hogy a `select` / `radio` / `checkboxes` értéke a felkínált opciók közül való-e. Hiba esetén törli a már feltöltött fájlokat.
+4. **Mentés** a `backend/data/jelentkezesek.json`-ba: a jelszót **bcrypt hash**-ként menti (és soha nem küldi vissza), az `egyezik` mezőt (jelszó újra) és a rejtett mezőket nem menti.
+
+> A „Másik űrlap-leíró betöltése” gombbal betöltött JSON-t a backend nem ismeri (ő mindig az `src/urlap.json`-t nézi). Más leíróhoz írd át azt, vagy küldd a `/api/visszhang` végpontra a közös szerverrel.
 
 ## Mire figyelj?
 

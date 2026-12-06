@@ -1,6 +1,6 @@
 // =====================================================
 // 12 - Űrlapgenerátor: az egész űrlapot EGY JSON fájl írja le
-// Indítás: npm run szerver  +  npm run 12
+// Indítás: npm run backend12  +  npm run 12
 //
 // Az App átadja a JSON-t az UrlapKuldo-nak, ami kirajzolja az űrlapot
 // (UrlapGenerator), és beküldéskor elküldi az adatokat a végpontra
