@@ -19,7 +19,7 @@
 //   mezőn, opción (radio/checkboxes), az űrlap címén, valamint "gombIkon" / "uritesIkon"
 // =====================================================
 import { useEffect, useState } from 'react';
-import Ikon from './Ikon.jsx';
+import Ikon from '../Ikon.jsx';
 
 // ---------- Fájlkezelő segédfüggvények ----------
 
@@ -133,7 +133,8 @@ function mezoEllenorzese(mezo, ertek, adatok) {
   return null;
 }
 
-export default function UrlapGenerator({ leiro, onBekuld }) {
+// kuldesFolyamatban: ha true, a Küldés gomb le van tiltva (pl. amíg a szerver válaszára várunk)
+export default function UrlapGenerator({ leiro, onBekuld, kuldesFolyamatban = false }) {
   const mezok = leiro.mezok ?? [];
   const [adatok, setAdatok] = useState(() => kezdoAdatok(mezok));
   const [hibak, setHibak] = useState({});
@@ -188,7 +189,7 @@ export default function UrlapGenerator({ leiro, onBekuld }) {
         ))}
 
       <div className="gombok">
-        <button type="submit" className="ikonos">
+        <button type="submit" className="ikonos" disabled={kuldesFolyamatban}>
           <Ikon ikon={leiro.gombIkon} />
           {leiro.gombFelirat || 'Küldés'}
         </button>

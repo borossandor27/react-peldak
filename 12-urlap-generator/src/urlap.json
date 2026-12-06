@@ -6,6 +6,7 @@
   "uritesFelirat": "Újrakezdés",
   "gombIkon": "send",
   "uritesIkon": "refresh",
+  "kuldes": { "vegpont": "/api/visszhang", "metodus": "POST", "formatum": "auto" },
   "mezok": [
     {
       "nev": "nev",

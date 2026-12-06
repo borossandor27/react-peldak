@@ -1,6 +1,6 @@
 # 12 – Űrlapgenerátor JSON-ból
 
-**Indítás:** `npm run 12`
+**Indítás:** `npm run szerver` + `npm run 12`
 
 Az `UrlapGenerator` komponens egyetlen JSON leíróból rajzolja ki, ellenőrzi és küldi be az űrlapot.
 Új űrlaphoz nem kell JSX-et írni, elég egy új JSON fájl.
@@ -25,6 +25,7 @@ Az `onBekuld` csak akkor fut le, ha minden mező helyes. Egy objektumot kap: `{ 
   "ikon": "school",
   "gombIkon": "send",
   "uritesIkon": "refresh",
+  "kuldes": { "vegpont": "/api/visszhang", "metodus": "POST", "formatum": "auto" },
   "mezok": [ { ...mező... }, { ...mező... } ]
 }
 ```
@@ -141,6 +142,48 @@ async function bekuld(adatok) {
 
 Express szerveren a fogadáshoz pl. a `multer` csomag használható.
 
+## Küldés a szervernek: `UrlapKuldo`
+
+Az `UrlapKuldo` az `UrlapGenerator` köré épül: kirajzolja az űrlapot, és sikeres ellenőrzés után **elküldi az adatokat a végpontra** JSON-ban vagy FormData-ban. Közben letiltja a Küldés gombot, és kiírja a „Küldés folyamatban…” / siker / hiba üzenetet.
+
+```jsx
+import UrlapKuldo from './UrlapKuldo.jsx';
+
+<UrlapKuldo
+  leiro={leiro}
+  vegpont="/api/jelentkezes"   // ha nincs megadva: leiro.kuldes.vegpont
+  metodus="POST"               // ha nincs megadva: leiro.kuldes.metodus, vagy POST
+  formatum="auto"              // "json" | "formdata" | "auto" (alapértelmezés: auto)
+  fejlecek={{ Authorization: `Bearer ${token}` }}   // nem kötelező
+  onSiker={(valasz, adatok) => console.log(valasz)} // a szerver válasza
+  onHiba={(hiba) => console.log(hiba.message)}
+/>
+```
+
+A beállítások a JSON leíróba is beírhatók (`"kuldes"` kulcs), a prop mindig felülírja őket:
+
+```json
+"kuldes": { "vegpont": "/api/visszhang", "metodus": "POST", "formatum": "auto", "sikerUzenet": "Köszönjük!" }
+```
+
+| `formatum` | Mit küld | Mikor jó |
+|---|---|---|
+| `json` | `Content-Type: application/json`, `JSON.stringify(adatok)` | nincs fájl az űrlapon (Express: `express.json()`) |
+| `formdata` | `multipart/form-data` (a fejlécet a böngésző állítja be!) | fájlfeltöltés (Express: pl. `multer`) |
+| `auto` | ha van az adatok között fájl → `formdata`, különben `json` | legtöbbször ez kell |
+
+FormData-ban minden érték **szöveg** lesz (`true` → `"true"`, `16` → `"16"`), a tömbök elemei ugyanazzal a kulccsal többször szerepelnek, az üres tömb pedig egyáltalán nem kerül bele. JSON formátumban fájlt nem lehet küldeni: ekkor hibaüzenetet kapsz.
+
+A küldő függvény komponens nélkül is használható, pl. saját `onBekuld`-ban:
+
+```jsx
+import { urlapKuldese } from './UrlapKuldo.jsx';
+
+const valasz = await urlapKuldese('/api/termekek', adatok, { formatum: 'json' });
+```
+
+**Teszt végpont:** a gyakorló szerver `/api/visszhang` címe bármit fogad (JSON-t és FormData-t is), és visszaküldi, mit kapott (fájloknál a nevet, típust, méretet).
+
 ## Mire figyelj?
 
 - A JSON-ban **nincs komment** és **nincs vessző az utolsó elem után**.
@@ -152,4 +195,4 @@ Express szerveren a fogadáshoz pl. a `multer` csomag használható.
 1. Írj egy `kapcsolat.json`-t (név, e-mail, tárgy select-tel, üzenet textarea), és töltsd be az oldalon.
 2. Adj a generátorhoz egy új típust: `range` (csúszka), ami mellett kiírja az aktuális értéket.
 3. Adj a `file` típushoz `minDarab` szabályt (legalább ennyi fájl kell).
-4. Az `onBekuld` küldje el az adatokat `fetch`-csel egy API-nak (lásd 08-as példa).
+4. Írj a szerverre egy `/api/jelentkezes` végpontot, és küldd oda az űrlapot az `UrlapKuldo`-val.

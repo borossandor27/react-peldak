@@ -20,6 +20,7 @@ import authRouter from './routes/auth.js';
 import felhasznalokRouter from './routes/felhasznalok.js';
 import konyvekRouter, { szerzokRouter } from './routes/konyvek.js';
 import szakkorokRouter from './routes/szakkorok.js';
+import visszhangRouter from './routes/visszhang.js';
 
 const app = express();
 app.use(express.json());
@@ -43,6 +44,7 @@ app.get('/', (req, res) => {
       'GET /api/szerzok, GET|POST /api/konyvek, GET|PUT|DELETE /api/konyvek/:id',
       'GET /api/felhasznalok, PATCH /api/felhasznalok/:id/szerepkor, DELETE /api/felhasznalok/:id (admin)',
       'GET|POST /api/szakkorok, GET|PUT|DELETE /api/szakkorok/:id, GET /api/szakkorok/:id/resztvevok, POST|DELETE /api/szakkorok/:id/jelentkezes',
+      'ANY /api/visszhang (visszaküldi a kapott JSON / FormData törzset, teszteléshez)',
     ],
   });
 });
@@ -53,6 +55,7 @@ app.use('/api/felhasznalok', felhasznalokRouter);
 app.use('/api/szerzok', szerzokRouter);
 app.use('/api/konyvek', konyvekRouter);
 app.use('/api/szakkorok', szakkorokRouter);
+app.use('/api/visszhang', visszhangRouter);
 
 app.use((req, res) => {
   res.status(404).json({ hiba: `Nincs ilyen végpont: ${req.method} ${req.url}` });
