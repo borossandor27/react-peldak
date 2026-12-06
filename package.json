@@ -7,6 +7,7 @@
   "scripts": {
     "10": "vite 10-bejelentkezes --config vite.config.js",
     "11": "vite 11-szerepkorok --config vite.config.js",
+    "12": "vite 12-urlap-generator --config vite.config.js",
     "01": "vite 01-elso-komponens --config vite.config.js",
     "02": "vite 02-props-listak --config vite.config.js",
     "03": "vite 03-state-esemenyek --config vite.config.js",

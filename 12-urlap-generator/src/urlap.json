@@ -1,0 +1,137 @@
+{
+  "cim": "Szakköri jelentkezés",
+  "leiras": "Töltsd ki az alábbi űrlapot. A *-gal jelölt mezők kitöltése kötelező.",
+  "gombFelirat": "Jelentkezem",
+  "uritesFelirat": "Újrakezdés",
+  "mezok": [
+    {
+      "nev": "nev",
+      "tipus": "text",
+      "felirat": "Teljes név",
+      "placeholder": "pl. Kiss Anna",
+      "kotelezo": true,
+      "minHossz": 3
+    },
+    {
+      "nev": "email",
+      "tipus": "email",
+      "felirat": "E-mail cím",
+      "placeholder": "nev@pelda.hu",
+      "kotelezo": true
+    },
+    {
+      "nev": "telefon",
+      "tipus": "tel",
+      "felirat": "Telefonszám",
+      "placeholder": "+36 30 123 4567",
+      "minta": "^\\+?[0-9 ]{9,15}$",
+      "hibauzenet": "Csak számjegyek, szóköz és + jel lehet benne (9–15 karakter).",
+      "sugo": "Nem kötelező."
+    },
+    {
+      "nev": "kor",
+      "tipus": "number",
+      "felirat": "Életkor",
+      "kotelezo": true,
+      "min": 14,
+      "max": 20
+    },
+    {
+      "nev": "osztaly",
+      "tipus": "select",
+      "felirat": "Osztály",
+      "kotelezo": true,
+      "opciok": ["9.A", "9.B", "10.A", "10.B", "11.A", "11.B", "12.A", "12.B", "13.C"]
+    },
+    {
+      "nev": "szakkor",
+      "tipus": "radio",
+      "felirat": "Melyik szakkörre jelentkezel?",
+      "kotelezo": true,
+      "opciok": [
+        { "ertek": "web", "felirat": "Webfejlesztés" },
+        { "ertek": "robot", "felirat": "Robotika" },
+        { "ertek": "jatek", "felirat": "Játékfejlesztés" }
+      ]
+    },
+    {
+      "nev": "nyelvek",
+      "tipus": "checkboxes",
+      "felirat": "Milyen programozási nyelveket ismersz?",
+      "opciok": ["HTML/CSS", "JavaScript", "Python", "C#", "Java"],
+      "maxValasztas": 3
+    },
+    {
+      "nev": "laptop",
+      "tipus": "radio",
+      "felirat": "Van saját laptopod?",
+      "kotelezo": true,
+      "opciok": [
+        { "ertek": "igen", "felirat": "Igen" },
+        { "ertek": "nem", "felirat": "Nem" }
+      ]
+    },
+    {
+      "nev": "laptopTipus",
+      "tipus": "text",
+      "felirat": "Milyen laptopod van?",
+      "placeholder": "pl. Lenovo ThinkPad",
+      "lathato": { "mezo": "laptop", "egyenlo": "igen" },
+      "kotelezo": true
+    },
+    {
+      "nev": "kezdes",
+      "tipus": "date",
+      "felirat": "Mikortól tudsz kezdeni?"
+    },
+    {
+      "nev": "jelszo",
+      "tipus": "password",
+      "felirat": "Jelszó a szakköri oldalhoz",
+      "kotelezo": true,
+      "minHossz": 6
+    },
+    {
+      "nev": "jelszo2",
+      "tipus": "password",
+      "felirat": "Jelszó újra",
+      "kotelezo": true,
+      "egyezik": "jelszo",
+      "hibauzenet": "A két jelszó nem egyezik."
+    },
+    {
+      "nev": "foto",
+      "tipus": "file",
+      "felirat": "Igazolványkép",
+      "kotelezo": true,
+      "elfogad": [".jpg", ".jpeg", ".png"],
+      "maxMeret": 2,
+      "hibauzenet": "Tölts fel egy JPG vagy PNG képet (max. 2 MB)."
+    },
+    {
+      "nev": "dokumentumok",
+      "tipus": "file",
+      "felirat": "Bizonyítványok, oklevelek",
+      "elfogad": [".pdf", "image/*"],
+      "tobb": true,
+      "maxDarab": 3,
+      "maxMeret": 5,
+      "sugo": "Nem kötelező. PDF vagy kép, legfeljebb 3 db."
+    },
+    {
+      "nev": "megjegyzes",
+      "tipus": "textarea",
+      "felirat": "Megjegyzés",
+      "placeholder": "Bármi, amit tudnunk kell…",
+      "maxHossz": 300,
+      "sorok": 4
+    },
+    {
+      "nev": "feltetelek",
+      "tipus": "checkbox",
+      "felirat": "Elfogadom a szakkör házirendjét",
+      "kotelezo": true,
+      "hibauzenet": "A jelentkezéshez el kell fogadnod a házirendet."
+    }
+  ]
+}
