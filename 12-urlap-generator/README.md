@@ -22,6 +22,9 @@ Az `onBekuld` csak akkor fut le, ha minden mező helyes. Egy objektumot kap: `{ 
   "leiras": "Rövid leírás a cím alatt",
   "gombFelirat": "Küldés",
   "uritesFelirat": "Ürítés",
+  "ikon": "school",
+  "gombIkon": "send",
+  "uritesIkon": "refresh",
   "mezok": [ { ...mező... }, { ...mező... } ]
 }
 ```
@@ -39,6 +42,7 @@ Az `onBekuld` csak akkor fut le, ha minden mező helyes. Egy objektumot kap: `{ 
 | `opciok` | választható elemek (`select`, `radio`, `checkboxes`) | `["Alma", "Körte"]` vagy `[{ "ertek": "a", "felirat": "Alma" }]` |
 | `sorok` | `textarea` magassága sorokban | `4` |
 | `lepes` | `number` mező lépésköze | `0.5` |
+| `ikon` | ikon a mezőhöz (lásd [Ikonok](#ikonok)) | `"mail"`, `"📧"` |
 | `lathato` | csak akkor látszik, ha egy másik mező értéke ennyi | `{ "mezo": "laptop", "egyenlo": "igen" }` |
 
 ### Ellenőrzési szabályok
@@ -71,6 +75,30 @@ Az `email` típus mindig ellenőrzi az e-mail formátumot. Rejtett (`lathato` mi
 | `checkbox` | egyetlen pipa | `true` / `false` |
 | `checkboxes` | több pipa | a bepipált `ertek`-ek tömbje |
 | `file` | fájlfeltöltő (tallózás vagy behúzás, képnél előnézet) | `File` objektumok tömbje |
+
+## Ikonok
+
+Az `ikon` kulcs értéke háromféle lehet:
+
+| Forma | Példa | Mi jelenik meg |
+|---|---|---|
+| beépített ikonnév | `"mail"` | SVG ikon, a szöveg színét veszi át |
+| emoji vagy rövid szöveg | `"📧"`, `"@"` | az érték, ahogy van |
+| kép címe | `"/ikonok/sajat.svg"`, `"https://…/logo.png"` | `<img>` |
+
+**Beépített ikonok:** `user`, `mail`, `phone`, `lock`, `calendar`, `clock`, `hash`, `link`, `globe`, `home`, `pin`, `school`, `laptop`, `code`, `file`, `image`, `upload`, `message`, `search`, `star`, `heart`, `check`, `send`, `refresh`, `info`. Újat az `Ikon.jsx` `IKONOK` objektumában lehet felvenni.
+
+Hol használható?
+
+| Hol | Kulcs | Hová kerül |
+|---|---|---|
+| szöveges mezők, `number`, `date`, `select`, `textarea` | `ikon` | a beviteli mező **belsejébe**, balra (fókuszban kék, hibánál piros) |
+| `radio`, `checkboxes`, `checkbox`, `file` | `ikon` | a felirat elé |
+| `radio` / `checkboxes` opciói | `{ "ertek": "web", "felirat": "Web", "ikon": "globe" }` | az opció szövege elé |
+| az űrlap címe | `ikon` (a leíró legfelső szintjén) | a cím elé |
+| gombok | `gombIkon`, `uritesIkon` | a gomb szövege elé |
+
+A `select` opcióiba nem lehet ikont tenni (az `<option>` csak szöveget tud megjeleníteni), emojit viszont beírhatsz a `felirat`-ba.
 
 ## Fájlfeltöltés (`"tipus": "file"`)
 

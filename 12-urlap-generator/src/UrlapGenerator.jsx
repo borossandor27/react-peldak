@@ -14,8 +14,12 @@
 // Támogatott típusok: text, email, password, tel, url, number, date, textarea,
 //                     select, radio, checkbox (egy pipa), checkboxes (több pipa),
 //                     file (fájlfeltöltés típus- és méretkorláttal)
+//
+// Ikonok ("ikon" kulcs: beépített ikonnév, emoji vagy kép címe, lásd Ikon.jsx):
+//   mezőn, opción (radio/checkboxes), az űrlap címén, valamint "gombIkon" / "uritesIkon"
 // =====================================================
 import { useEffect, useState } from 'react';
+import Ikon from './Ikon.jsx';
 
 // ---------- Fájlkezelő segédfüggvények ----------
 
@@ -41,7 +45,7 @@ export function meretSzovegkent(bajt) {
   return `${(bajt / 1024 / 1024).toFixed(1)} MB`;
 }
 
-// A beküldött adatokból FormData-t készít, amit fetch-csel el lehet küldeni a szervernek.
+// A beküldött adatokból FormData-t objektumot készít, amit el lehet küldeni a szervernek.
 // (A File objektumokat JSON-ként NEM lehet elküldeni, ezért kell a FormData.)
 //   fetch('/api/jelentkezes', { method: 'POST', body: formDataKeszites(adatok) })
 export function formDataKeszites(adatok) {
@@ -163,7 +167,12 @@ export default function UrlapGenerator({ leiro, onBekuld }) {
 
   return (
     <form className="kartya" onSubmit={bekuld} noValidate>
-      {leiro.cim && <h2>{leiro.cim}</h2>}
+      {leiro.cim && (
+        <h2 className="ikonos">
+          <Ikon ikon={leiro.ikon} />
+          {leiro.cim}
+        </h2>
+      )}
       {leiro.leiras && <p className="halvany">{leiro.leiras}</p>}
 
       {mezok
@@ -179,8 +188,12 @@ export default function UrlapGenerator({ leiro, onBekuld }) {
         ))}
 
       <div className="gombok">
-        <button type="submit">{leiro.gombFelirat || 'Küldés'}</button>
-        <button type="button" className="masodlagos" onClick={urites}>
+        <button type="submit" className="ikonos">
+          <Ikon ikon={leiro.gombIkon} />
+          {leiro.gombFelirat || 'Küldés'}
+        </button>
+        <button type="button" className="masodlagos ikonos" onClick={urites}>
+          <Ikon ikon={leiro.uritesIkon} />
           {leiro.uritesFelirat || 'Ürítés'}
         </button>
       </div>
@@ -191,8 +204,12 @@ export default function UrlapGenerator({ leiro, onBekuld }) {
 // ---------- Egyetlen mező megjelenítése a típusa alapján ----------
 function Mezo({ mezo, ertek, hiba, onValtozas }) {
   const id = `mezo-${mezo.nev}`;
+  // A szöveges mezőknél az ikon a beviteli mezőn BELÜL, balra jelenik meg,
+  // a többi típusnál (radio, checkbox, file, ...) a felirat előtt.
+  const ikonBelul = !['radio', 'checkboxes', 'checkbox', 'file'].includes(mezo.tipus);
   const felirat = (
     <>
+      {!ikonBelul && <Ikon ikon={mezo.ikon} />}
       {mezo.felirat}
       {mezo.kotelezo && <span className="csillag">*</span>}
     </>
@@ -237,6 +254,7 @@ function Mezo({ mezo, ertek, hiba, onValtozas }) {
                 checked={ertek === o.ertek}
                 onChange={(e) => onValtozas(e.target.value)}
               />
+              <Ikon ikon={o.ikon} />
               {o.felirat}
             </label>
           ))}
@@ -276,6 +294,7 @@ function Mezo({ mezo, ertek, hiba, onValtozas }) {
                   )
                 }
               />
+              <Ikon ikon={o.ikon} />
               {o.felirat}
             </label>
           ))}
@@ -309,7 +328,14 @@ function Mezo({ mezo, ertek, hiba, onValtozas }) {
       ) : (
         <label htmlFor={id}>{felirat}</label>
       )}
-      {bevitel}
+      {ikonBelul && mezo.ikon ? (
+        <div className={`ikonos-bevitel ${mezo.tipus === 'textarea' ? 'felul' : ''}`}>
+          <Ikon ikon={mezo.ikon} />
+          {bevitel}
+        </div>
+      ) : (
+        bevitel
+      )}
       {mezo.sugo && <p className="sugo halvany">{mezo.sugo}</p>}
       {hiba && <p className="hiba">{hiba}</p>}
     </div>

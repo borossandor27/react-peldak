@@ -65,3 +65,21 @@ input:focus-visible + .gomb-cimke { outline: 2px solid var(--fo); outline-offset
 .fajl-nev { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .fajl-lista button { padding: 2px 8px; }
 .fajl-ikon { width: 40px; height: 40px; flex: none; border-radius: 4px; object-fit: cover; display: inline-flex; align-items: center; justify-content: center; background: var(--szegely); font-size: .7em; font-weight: 700; }
+
+/* --- Ikonok --- */
+.ikon { width: 1.15em; height: 1.15em; flex: none; vertical-align: -0.2em; margin-right: .4em; object-fit: contain; }
+.ikon-szoveg { display: inline-block; width: auto; height: auto; line-height: 1; }
+.ikonos { display: inline-flex; align-items: center; gap: .4em; }
+h2.ikonos { display: flex; }
+.ikonos > .ikon, .mezo .opcio > .ikon { margin-right: 0; }
+.mezo .opcio > .ikon { color: var(--halvany); }
+/* Ikon a beviteli mező bal szélén */
+.ikonos-bevitel { position: relative; }
+.ikonos-bevitel > .ikon {
+  position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+  margin: 0; color: var(--halvany); pointer-events: none;
+}
+.ikonos-bevitel.felul > .ikon { top: 9px; transform: none; }
+.ikonos-bevitel > input, .ikonos-bevitel > select, .ikonos-bevitel > textarea { padding-left: 34px; }
+.ikonos-bevitel:focus-within > .ikon { color: var(--fo); }
+.mezo.hibas .ikonos-bevitel > .ikon { color: var(--hiba); }

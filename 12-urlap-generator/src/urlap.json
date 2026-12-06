@@ -1,11 +1,15 @@
 {
   "cim": "Szakköri jelentkezés",
+  "ikon": "school",
   "leiras": "Töltsd ki az alábbi űrlapot. A *-gal jelölt mezők kitöltése kötelező.",
   "gombFelirat": "Jelentkezem",
   "uritesFelirat": "Újrakezdés",
+  "gombIkon": "send",
+  "uritesIkon": "refresh",
   "mezok": [
     {
       "nev": "nev",
+      "ikon": "user",
       "tipus": "text",
       "felirat": "Teljes név",
       "placeholder": "pl. Kiss Anna",
@@ -14,6 +18,7 @@
     },
     {
       "nev": "email",
+      "ikon": "mail",
       "tipus": "email",
       "felirat": "E-mail cím",
       "placeholder": "nev@pelda.hu",
@@ -21,6 +26,7 @@
     },
     {
       "nev": "telefon",
+      "ikon": "phone",
       "tipus": "tel",
       "felirat": "Telefonszám",
       "placeholder": "+36 30 123 4567",
@@ -30,6 +36,7 @@
     },
     {
       "nev": "kor",
+      "ikon": "hash",
       "tipus": "number",
       "felirat": "Életkor",
       "kotelezo": true,
@@ -38,6 +45,7 @@
     },
     {
       "nev": "osztaly",
+      "ikon": "school",
       "tipus": "select",
       "felirat": "Osztály",
       "kotelezo": true,
@@ -49,13 +57,14 @@
       "felirat": "Melyik szakkörre jelentkezel?",
       "kotelezo": true,
       "opciok": [
-        { "ertek": "web", "felirat": "Webfejlesztés" },
-        { "ertek": "robot", "felirat": "Robotika" },
-        { "ertek": "jatek", "felirat": "Játékfejlesztés" }
+        { "ertek": "web", "felirat": "Webfejlesztés", "ikon": "globe" },
+        { "ertek": "robot", "felirat": "Robotika", "ikon": "🤖" },
+        { "ertek": "jatek", "felirat": "Játékfejlesztés", "ikon": "🎮" }
       ]
     },
     {
       "nev": "nyelvek",
+      "ikon": "code",
       "tipus": "checkboxes",
       "felirat": "Milyen programozási nyelveket ismersz?",
       "opciok": ["HTML/CSS", "JavaScript", "Python", "C#", "Java"],
@@ -73,6 +82,7 @@
     },
     {
       "nev": "laptopTipus",
+      "ikon": "laptop",
       "tipus": "text",
       "felirat": "Milyen laptopod van?",
       "placeholder": "pl. Lenovo ThinkPad",
@@ -81,11 +91,13 @@
     },
     {
       "nev": "kezdes",
+      "ikon": "calendar",
       "tipus": "date",
       "felirat": "Mikortól tudsz kezdeni?"
     },
     {
       "nev": "jelszo",
+      "ikon": "lock",
       "tipus": "password",
       "felirat": "Jelszó a szakköri oldalhoz",
       "kotelezo": true,
@@ -93,6 +105,7 @@
     },
     {
       "nev": "jelszo2",
+      "ikon": "lock",
       "tipus": "password",
       "felirat": "Jelszó újra",
       "kotelezo": true,
@@ -101,6 +114,7 @@
     },
     {
       "nev": "foto",
+      "ikon": "image",
       "tipus": "file",
       "felirat": "Igazolványkép",
       "kotelezo": true,
@@ -110,6 +124,7 @@
     },
     {
       "nev": "dokumentumok",
+      "ikon": "file",
       "tipus": "file",
       "felirat": "Bizonyítványok, oklevelek",
       "elfogad": [".pdf", "image/*"],
@@ -120,6 +135,7 @@
     },
     {
       "nev": "megjegyzes",
+      "ikon": "message",
       "tipus": "textarea",
       "felirat": "Megjegyzés",
       "placeholder": "Bármi, amit tudnunk kell…",
